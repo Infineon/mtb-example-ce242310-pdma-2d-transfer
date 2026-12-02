@@ -61,13 +61,13 @@ volatile bool g_isInterrupt_SW1 = false;
 /* P-DMA interrupt configuration */
 const cy_stc_sysint_t TX_DMA_2D_INT_CFG =
 {
-    .intrSrc      = (IRQn_Type)(((NvicMux4_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | (IRQn_Type)TxDma2D_IRQ )),
+    .intrSrc      = (cy_sysint_int_src_t)(((NvicMux4_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | (IRQn_Type)TxDma2D_IRQ )),
     .intrPriority = 6u,
 };
 
 const cy_stc_sysint_t BTN_IRQ_CFG =
 {
-    .intrSrc = (IRQn_Type)(((NvicMux3_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | CYBSP_USER_BTN_IRQ)),
+    .intrSrc = (cy_sysint_int_src_t)(((NvicMux3_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | CYBSP_USER_BTN_IRQ)),
     .intrPriority = GPIO_INTERRUPT_PRIORITY
 };
 
